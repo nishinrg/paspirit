@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pastel Vibes — Artful Quotes & Mood Journal</title>
+
+  <!-- fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- animated canvas background -->
+  <canvas id="canvasBg" aria-hidden="true"></canvas>
+
+  <!-- top nav -->
+  <header class="topnav">
+    <div class="brand">
+      <div class="logo-blob" aria-hidden="true"></div>
+      <div>
+        <h1>Pastel Vibes</h1>
+        <p class="tag">artful quotes, moods & tiny journals</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#quotes">Quotes</a>
+      <a href="#mood">Mood</a>
+      <a href="#journal">Journal</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#spirituality">Spirituality</a>
+    </nav>
+
+    <button id="themeToggle" class="icon-btn" title="Toggle overlays">✨</button>
+  </header>
+
+  <!-- floating sidebar -->
+  <aside class="sidebar" aria-hidden="true">
+    <button class="side-btn" id="openJournal">✍️ Journal</button>
+    <button class="side-btn" id="openMoodHistory">🗂️ Mood history</button>
+    <button class="side-btn" id="shareBtn">🔗 Share</button>
+  </aside>
+
+  <!-- hero -->
+  <section id="hero" class="hero section">
+    <div class="hero-inner glass">
+      <h2 class="hero-title">Make your day a little softer</h2>
+      <p class="hero-sub">Pastel textures, hand-drawn vibes and tiny pockets of calm — your digital paint journal.</p>
+
+      <div class="hero-cta">
+        <button id="startQuote" class="cta">Get a Quote</button>
+        <button id="openJournalBtn" class="cta ghost">Write a Journal</button>
+      </div>
+
+      <div class="swatch-row" aria-hidden="true">
+        <div class="swatch" style="background: #ffd7e6;"></div>
+        <div class="swatch" style="background: #e8d0ff;"></div>
+        <div class="swatch" style="background: #ccf3ff;"></div>
+        <div class="swatch" style="background: #fff0d6;"></div>
+        <div class="swatch" style="background: #e6ffe9;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- quotes -->
+  <section id="quotes" class="section">
+    <div class="container glass">
+      <div class="left">
+        <h3>Daily Quote</h3>
+        <p id="quoteText" class="quote">Click generate for a pastel thought ✨</p>
+        <div class="controls">
+          <button id="newQuote" class="btn">New Quote</button>
+          <button id="saveQuote" class="btn ghost">Save</button>
+        </div>
+        <div id="savedQuotes" class="saved-list"></div>
+      </div>
+
+      <div class="right">
+        <h4 class="mini">Quick Affirmations</h4>
+        <ul class="affirm-list">
+          <li>My calm is my power.</li>
+          <li>I grow softer and stronger.</li>
+          <li>Joy clings to small moments.</li>
+          <li>I make space for wonder.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- mood -->
+  <section id="mood" class="section">
+    <div class="container glass mood-grid">
+      <div class="mood-left">
+        <h3>How are you feeling?</h3>
+        <div class="mood-buttons">
+          <button class="mood-btn" data-mood="happy">😊</button>
+          <button class="mood-btn" data-mood="calm">😌</button>
+          <button class="mood-btn" data-mood="sad">😢</button>
+          <button class="mood-btn" data-mood="excited">🤩</button>
+          <button class="mood-btn" data-mood="tired">🥱</button>
+        </div>
+        <div class="mood-result">
+          <p id="moodMsg">No mood selected yet</p>
+          <button id="undoMood" class="btn ghost">Undo</button>
+        </div>
+      </div>
+
+      <div class="mood-right">
+        <h4>Mood Timeline</h4>
+        <div id="moodHistory" class="timeline"></div>
+        <small class="hint">Mood history is saved locally.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- journal -->
+  <section id="journal" class="section">
+    <div class="container glass journal-grid">
+      <div class="journal-left">
+        <h3>Paint Journal</h3>
+        <textarea id="journalText" placeholder="Write a little note about today..."></textarea>
+        <div class="controls">
+          <input id="entryTitle" placeholder="Title (optional)" />
+          <button id="saveEntry" class="btn">Save Entry</button>
+        </div>
+        <small class="hint">Entries persist in your browser (localStorage).</small>
+      </div>
+
+      <div class="journal-right">
+        <h4>Your Entries</h4>
+        <div id="entriesList" class="entries"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- gallery -->
+  <section id="gallery" class="section">
+    <div class="container glass">
+      <h3>Paint Gallery</h3>
+      <div class="gallery-strip" id="galleryStrip" aria-hidden="false"></div>
+      <div class="gallery-controls">
+        <button id="prevG" class="icon-btn">◀</button>
+        <button id="nextG" class="icon-btn">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- spirituality -->
+  <section id="spirituality" class="section">
+    <div class="container glass">
+      <h3>Meditation & Yoga Sanctuary</h3>
+      <div class="gallery-strip" id="spiritualStrip" aria-hidden="false"></div>
+      <div class="gallery-controls">
+        <button id="prevS" class="icon-btn">◀</button>
+        <button id="nextS" class="icon-btn">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- playlist -->
+  <section id="playlist" class="section">
+    <div class="container glass">
+      <h3>Vibe Playlist</h3>
+      <div class="playlist-cards">
+        <div class="music-card">
+          <div class="mc-title">Morning Calm</div>
+          <div class="mc-sub">Lo-fi piano • 30m</div>
+          <button class="btn small">Play</button>
+        </div>
+        <div class="music-card">
+          <div class="mc-title">Soft Nights</div>
+          <div class="mc-sub">Ambient • 45m</div>
+          <button class="btn small">Play</button>
+        </div>
+        <div class="music-card">
+          <div class="mc-title">Joyful Chill</div>
+          <div class="mc-sub">Instrumentals • 25m</div>
+          <button class="btn small">Play</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="foot-inner">
+      <p>Made with textured love 🖌️ • Pastel Vibes</p>
+      <small>Everything is saved locally — no accounts required.</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
